@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>New Year 2026 | A Special Memory</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    background:linear-gradient(180deg,#05010d,#120022,#05010d);
+    color:#fff;
+    overflow:hidden;
+}
+
+/* FIREWORK */
+canvas{position:fixed;inset:0;z-index:0}
+
+/* SITE */
+.site{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column}
+
+/* HEADER */
+header{
+    padding:30px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo{color:#ffd700;letter-spacing:2px;font-weight:600}
+.year{opacity:.7}
+
+/* MAIN */
+main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.card{
+    max-width:900px;
+    width:100%;
+    padding:50px;
+    border-radius:30px;
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 40px 120px rgba(0,0,0,.7);
+    text-align:center;
+}
+
+/* TITLE */
+h1{
+    font-size:34px;
+    font-weight:500;
+    background:linear-gradient(90deg,#ffd700,#ffb347,#fff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* PHOTO SECTION */
+.photo-box{
+    margin:35px auto 20px;
+    width:220px;
+    height:220px;
+    border-radius:25px;
+    overflow:hidden;
+    border:3px solid #ffd700;
+    box-shadow:0 20px 50px rgba(255,215,0,.4);
+}
+
+.photo-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* TEXT */
+.text{
+    font-size:15px;
+    line-height:1.8;
+    opacity:.9;
+    margin-top:20px;
+}
+
+/* QUESTION */
+.question{
+    margin-top:25px;
+    font-size:18px;
+    font-weight:500;
+}
+
+/* BUTTONS */
+.buttons{
+    margin-top:20px;
+    position:relative;
+    height:80px;
+}
+
+button{
+    padding:12px 30px;
+    border-radius:40px;
+    border:none;
+    cursor:pointer;
+    font-weight:500;
+    font-size:15px;
+}
+
+#yes{
+    background:linear-gradient(135deg,#ffd700,#ffb347);
+    color:#1a0033;
+}
+
+#no{
+    background:#ff4d6d;
+    color:#fff;
+    position:absolute;
+    left:55%;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    font-size:12px;
+    opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="site">
+
+<header>
+    <div class="logo">NEW YEAR MEMORY</div>
+    <div class="year">2026</div>
+</header>
+
+<main>
+<div class="card">
+
+<h1>Happy New Year 2026</h1>
+
+<div class="photo-box">
+    <img src="photo.jpg" alt="Memory">
+</div>
+
+<div class="text">
+    Kya lag rahi ho… <b>cutie pie</b> 😌  
+    <br>(I secretly like you)
+    <br><br>
+    <i>Prank tha be bayani 😜</i>
+</div>
+
+<div class="question">
+    Tum bhi mujhe like karte ho na?
+</div>
+
+<div class="buttons">
+    <button id="yes" onclick="yesClicked()">YES</button>
+    <button id="no" onmouseover="moveNo()">NO</button>
+</div>
+
+<div class="text" id="result"></div>
+
+</div>
+</main>
+
+<footer>
+    Crafted with emotions • New Year 2026
+</footer>
+
+</div>
+
+<script>
+/* YES */
+function yesClicked(){
+    document.getElementById("result").innerHTML =
+    "😌 Mujhe pata tha… <br> tum haa hi dabaaoge 💛";
+}
+
+/* NO RUN AWAY */
+function moveNo(){
+    const no=document.getElementById("no");
+    const x=Math.random()*60;
+    const y=Math.random()*40;
+    no.style.left=x+"%";
+    no.style.top=y+"px";
+}
+
+/* FIREWORKS */
+const c=document.getElementById("fireworks");
+const ctx=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+let p=[];
+
+function boom(){
+    let x=Math.random()*c.width;
+    let y=Math.random()*c.height/2;
+    let col=`hsl(${Math.random()*360},100%,60%)`;
+    for(let i=0;i<40;i++){
+        p.push({x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,l:80,c:col});
+    }
+}
+
+function anim(){
+    ctx.fillStyle="rgba(0,0,0,.25)";
+    ctx.fillRect(0,0,c.width,c.height);
+    if(Math.random()<.03) boom();
+    p.forEach((e,i)=>{
+        e.x+=e.vx;e.y+=e.vy;e.l--;
+        ctx.fillStyle=e.c;
+        ctx.fillRect(e.x,e.y,2,2);
+        if(e.l<=0)p.splice(i,1);
+    });
+    requestAnimationFrame(anim);
+}
+anim();
+
+onresize=()=>{c.width=innerWidth;c.height=innerHeight}
+</script>
+
+</body>
+</html>
